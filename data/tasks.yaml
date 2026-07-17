@@ -1,0 +1,48 @@
+# 任务定义。steps 由后端按规则判定（talk/give_item/reach 为硬规则，semantic 交给导演模型）。
+tasks:
+  - id: welcome_rounds
+    name: 初来乍到
+    desc: 你刚搬进公寓。去和至少 3 位住户打个招呼，混个脸熟。
+    auto_start: true
+    steps:
+      - {type: talk_count, count: 3, hint: 与 3 位不同住户各完成一次对话}
+    reward: {affinity_all: 2}
+
+  - id: overdue_rent
+    name: 房租风波
+    desc: 老周正为阿豪拖欠的房租发愁。想办法让这事有个着落。
+    giver: 老周
+    precondition: {affinity: {老周: 30}}
+    steps:
+      - {type: talk, target: 老周, hint: 听老周吐槽房租的事}
+      - {type: semantic, hint: 让阿豪答应尽快交房租，或说服老周宽限,
+         check: 阿豪是否已承诺处理房租问题，或老周是否已同意宽限}
+      - {type: talk, target: 老周, hint: 把结果告诉老周}
+    reward: {affinity: {老周: 8, 阿豪: 5}}
+
+  - id: sleepless_painter
+    name: 画不出来的稿子
+    desc: 小雨最近脸色很差，似乎有心事。
+    giver: 小雨
+    precondition: {affinity: {小雨: 40}}
+    steps:
+      - {type: talk, target: 小雨, hint: 让小雨愿意说出烦恼}
+      - {type: semantic, hint: 帮小雨缓解拖稿焦虑（陪她散步、介绍苏医生、鼓励她等均可）,
+         check: 小雨是否表达了心情好转或找到了应对办法}
+    reward: {affinity: {小雨: 10}}
+
+  - id: grandma_letter
+    name: 一封没寄出的信
+    desc: 陈奶奶似乎总在等什么。
+    giver: 陈奶奶
+    precondition: {affinity: {陈奶奶: 55}}
+    steps:
+      - {type: talk, target: 陈奶奶, hint: 听陈奶奶说起远方的儿子}
+      - {type: semantic, hint: 帮陈奶奶联系上儿子，或帮她把想说的话写下来,
+         check: 陈奶奶是否与儿子取得联系或完成了心愿寄托}
+    reward: {affinity: {陈奶奶: 12}}
+
+# 结局条件（阶段 5 实装）
+endings:
+  - {id: beloved_neighbor, name: 全楼的好邻居, condition: 所有住户好感度 >= 70}
+  - {id: quiet_observer, name: 旁观者, condition: 游戏进行 14 天且玩家干预少于 5 次}

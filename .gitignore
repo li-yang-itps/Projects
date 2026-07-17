@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 密钥与本地配置
+.env
+
+# 运行期数据
+saves/
+logs/
+*.log
+
+# Godot
+godot/.godot/
+godot/export/
+
+# 系统
+.DS_Store
+Thumbs.db

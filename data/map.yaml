@@ -1,0 +1,16 @@
+# 地图地点。阶段 3 中每个地点会对应 Godot Tilemap 上的一块区域/导航点。
+locations:
+  - {name: 庭院, desc: 公寓中央的院子，有水井和晾衣绳, adjacent: [花园, 庭院长椅, 走廊, 门房, 公寓外]}
+  - {name: 花园, desc: 种着蔬菜和花的小园子，角落有猫窝, adjacent: [庭院]}
+  - {name: 庭院长椅, desc: 老槐树下的长椅，乘凉聊天的据点, adjacent: [庭院]}
+  - {name: 门房, desc: 老周的地盘，堆着快递和工具, adjacent: [庭院, 走廊]}
+  - {name: 走廊, desc: 连接各个房间的走廊, adjacent: [庭院, 门房, 101室, 102室, 103室, 201室, 202室, 203室]}
+  - {name: 101室, desc: 陈奶奶的家，飘着饭菜香, adjacent: [走廊], private: 陈奶奶}
+  - {name: 102室, desc: 老周的住处, adjacent: [走廊], private: 老周}
+  - {name: 103室, desc: 唐姐的住处，门口常挂着面包袋, adjacent: [走廊], private: 唐姐}
+  - {name: 201室, desc: 小雨的画室兼卧室, adjacent: [走廊], private: 小雨}
+  - {name: 202室, desc: 阿豪的直播间，隔音棉贴得歪歪扭扭, adjacent: [走廊], private: 阿豪}
+  - {name: 203室, desc: 苏医生的住处，窗台摆满多肉, adjacent: [走廊], private: 苏医生}
+  - {name: 公寓外, desc: 公寓大门外（住户上班/外出时在此，不可交互）, adjacent: [庭院]}
+
+player_start: 庭院
